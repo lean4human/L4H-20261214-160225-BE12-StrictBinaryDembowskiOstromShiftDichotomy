@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "84bf885a6f51b8f8ef3013d28fd46b4db3340a9ce914a43ffb2890626a3b86e4",
-      "source": {
-        "revision": "3a045520ff8887acd1982e1b56985db67034600d",
-        "path": "README.md",
-        "sha256": "b596c50e0e47580f38c3737debcab52fbbe6532ab947e059eee2c99704972482",
-        "authors": [
-          "Ranit Dutta",
-          "Pantelimon Stănică",
-          "Bimal Mandal"
-        ],
-        "locator": "Problem Three dot Fifteen, part two, printed page thirteen, together with Equation Six on printed page sixteen.",
-        "prior_credit": "Dutta, Stănică and Mandal posed the extension and established the monomial case. Trureturing supplies the counterexample for strict binary Dembowski–Ostrom permutations."
-      },
       "reading": {
         "en": {
           "statement": "For each field, permutation and fixed scalar satisfying the assumptions, put $G_a(x)=F(x+a)-cF(x)$. Must one of the following hold?\n\n- $G_a$ is a bijection of $K$ for every $a\\in K\\setminus\\{0\\}$.\n- $G_a$ fails to be a bijection of $K$ for every $a\\in K\\setminus\\{0\\}$.",
@@ -37,7 +23,45 @@
           "title": "平移二分性是否适用于严格二元 Dembowski–Ostrom 置换？",
           "value": "判定单项式置换的平移二分性是否延续到严格二元 Dembowski–Ostrom 置换族。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n = 1 时严格和式为空，求值恒零，且域中只有零和一。n = 2 时唯一项是 a₀₁x³，非零输入的三次方均为一，故也无置换。a = 0 时 G₀ = (1 − c)F 对允许的 c 恒为双射，两个分支都从非零平移起算。c = 0 或 c = 1 都在定义的查询范围之外。",
+        "correspondence": {
+          "conclusion": "对每个给定的 K、n、F 和允许的 c，命题要求两个全称分支的析取。所有非零 a 的 G_a 均为双射，或所有非零 a 的 G_a 均非双射。Trureturing 为这条全称命题给出固定域、置换、标量以及两个结果相反的非零平移。https://arxiv.org/pdf/2602.21632v1#page=10 https://arxiv.org/pdf/2602.21632v1#page=13 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.lean#L239",
+          "correspondence": "冻结 Target 的 Nat.card、Fin n 上过滤的 Finset.sum、Function.Bijective 和置于析取外侧的 c 量词，分别表达域的大小、式 (6)、置换条件和固定标量。上游 claim 在 doEval 中使用同一求和。展开该定义和冻结 Target 的局部 evaluate 后，各前提、函数及两个分支一致。https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.lean#L29",
+          "definitions": "式 (6) 取所有 0 ≤ i < j < n，系数属于 K，指数为 2^i + 2^j。冻结 README 定义 G_a(x) = F(x+a) − cF(x)。在特征二中减法等于加法，与定理 3.8 的记法一致。https://arxiv.org/pdf/2602.21632v1#page=10 https://arxiv.org/pdf/2602.21632v1#page=16 https://arxiv.org/pdf/2602.21632v1#page=17",
+          "hypotheses": "对任意特征二的域 K 和正整数 n，要求 K 的元素数为 2^n。任取一族系数，过滤后的严格 Dembowski–Ostrom 和式须在 K 上求值得到双射。再任取一个异于零和一的标量 c，并在考察各平移时固定它。https://arxiv.org/pdf/2602.21632v1#page=10 https://arxiv.org/pdf/2602.21632v1#page=18",
+          "reviewer": "site-review-PlHidFWYQhmG4PNlv8BrI6jWe_0E7HNfZQX2_fDNmdQ",
+          "scope": "逐字证据来自冻结英文 README 的题目和假设及冻结 Target。论文决定问题与定义的归属，固定 Trureturing 档案决定反例与实现的归属。审查覆盖问题 3.15(2) 采用式 (6) 的严格二元置换情形。第 3.15(1) 的一般代数刻画和第 3.15(2) 中提到的其他类别各有独立范围。https://arxiv.org/pdf/2602.21632v1#page=13 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/Problems/dutta-stanica-mandal-2026-do-shift-dichotomy.md#L96",
+          "source_statement": "Ranit Dutta、Pantelimon Stănică、Bimal Mandal，《Permutation Polynomials Under Multiplicative-Additive Perturbations: Characterization via Difference Distribution Tables》，arXiv:2602.21632v1，2026 年 2 月 25 日。印刷页与 PDF 第 13 页的问题 3.15(2) 询问定理 3.8 的平移二分性是否延伸到 Dembowski–Ostrom 多项式等类别。冻结题取第 16 页式 (6) 的严格二元形式，以及第 18 页定理 3.25 使用的置换情形。https://arxiv.org/pdf/2602.21632v1#page=1 https://arxiv.org/pdf/2602.21632v1#page=10 https://arxiv.org/pdf/2602.21632v1#page=13 https://arxiv.org/pdf/2602.21632v1#page=16 https://arxiv.org/pdf/2602.21632v1#page=18"
+        },
+        "dependencies": "冻结目标使用 Mathlib 的 Field、CharP、Nat.card、Fin、Finset.sum 和 Function.Bijective。实施件 Solution.lean 导入冻结 Target 与固定上游的 DuttaStanicaMandalDOShiftRefutation，直接引用 result。上游构造依赖 BinaryCertificates 的二元多项式编码、译码和运算性质，并通过 AdjoinRoot 构造 64 元域。https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.lean#L9 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/Blueprint/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.md#L45",
+        "domains": "K 为有 2^n 个元素的特征二域，n 为任意正整数。系数、标量、平移、求值输入输出都在 K。系数族由 Fin n × Fin n 索引，实际求和仅使用严格递增对。",
+        "evidence": {
+          "audit_sha256": "d483ea2f5aeceb78e4c2f684f23e7768a25c72a67f50769f50b3f904de6c9bc4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9af096de0075d6c2a2571c60ce31e1fb822ea58bdb17a0eedff011985ee40787"
+        },
+        "nonvacuity": "在八元域取 F(x) = x³，因 gcd(3,7) = 1 而为置换。六十四元域上游例子满足全部前提，并用同一标量 c = θ 给出两个结果相反的非零平移。",
+        "preparer": "site-publication-3a045520ff8887acd1982e1b56985db67034600d",
+        "reviewer": "site-review-PlHidFWYQhmG4PNlv8BrI6jWe_0E7HNfZQX2_fDNmdQ",
+        "source_sha256": "b596c50e0e47580f38c3737debcab52fbbe6532ab947e059eee2c99704972482",
+        "target_digest": "84bf885a6f51b8f8ef3013d28fd46b4db3340a9ce914a43ffb2890626a3b86e4"
+      },
+      "source": {
+        "authors": [
+          "Ranit Dutta",
+          "Pantelimon Stănică",
+          "Bimal Mandal"
+        ],
+        "locator": "Problem Three dot Fifteen, part two, printed page thirteen, together with Equation Six on printed page sixteen.",
+        "path": "README.md",
+        "prior_credit": "Dutta, Stănică and Mandal posed the extension and established the monomial case. Trureturing supplies the counterexample for strict binary Dembowski–Ostrom permutations.",
+        "revision": "3a045520ff8887acd1982e1b56985db67034600d",
+        "sha256": "b596c50e0e47580f38c3737debcab52fbbe6532ab947e059eee2c99704972482"
+      },
+      "state": "ready",
+      "target_digest": "84bf885a6f51b8f8ef3013d28fd46b4db3340a9ce914a43ffb2890626a3b86e4"
     }
   }
 }
