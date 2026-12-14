@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 1 的域符合域前提，但没有允许的标量，也没有严格形式的置换。n = 2 时有允许的标量，置换条件依然不成立。",
+      "clause": "binary-field",
+      "conclusion": "量词覆盖每个正扩张次数及对应域上的输入。相同阶数的有限域可经域同构传送系数、标量和各平移映射。",
+      "definitions": "把有限域记号 F₂ⁿ 读作有 2^n 个元素的特征二域。Nat.card 对无限类型为零，而 2^n 为正，因此等式强制 K 有限。域同构保加法、乘法、乘方及双射性，故一般 K 的写法覆盖论文有限域的任意实现。",
+      "dependencies": "基数用 Nat.card。反例的有限域来自不可约多项式商与六维幂基。",
+      "hypotheses": "Field K 提供域结构，CharP K 2 要求特征二，0 < n 和 Nat.card K = 2 ^ n 精确给出阶数。",
+      "nonvacuity": "T^6 + T + 1 在二元域上除以次数一至三的首一不可约式 T、T+1、T²+T+1、T³+T+1、T³+T²+1，余式分别为 1、1、T、T²+T、T²+1，均非零。次数六的可约式必有次数至多三的不可约因子，故其商域有 2^6 个元素且特征二。",
+      "quantifiers": "全称量化类型 K、其域结构和特征二实例，以及任意自然数 n。正性和基数等式均置于后续系数与标量量词之前。",
+      "scope_and_credit": "README 第 16 行首句与 Target 第 4 行逐字命中。域的记号对应论文第 3 页预备知识，第 16 页式 (6) 采用二元域。上游第 44 至 71 行构造并计数反例的域。https://arxiv.org/pdf/2602.21632v1#page=3 https://arxiv.org/pdf/2602.21632v1#page=16 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.lean#L44",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 的求和为空。n = 2 时只保留 (0,1)，得到单项 a₀₁x³。任何 n 下全零系数给出零映射，后续双射前提将其排除。",
+      "clause": "strict-polynomial",
+      "conclusion": "每个求值得到且仅得到所给严格形式可表示的映射。不同的全方形系数族若只在被过滤的对上不同，会产生同一个求值。",
+      "definitions": "Fin n 的值恰为 0 至 n−1。过滤 e.1 < e.2 后每个合法对恰出现一次，在 K 中把系数乘以对应自然数指数的 x 幂再求和。把式 (6) 的系数在未参与的对上补零即可生成 Lean 系数族。",
+      "dependencies": "使用 Finset.univ、Finset.filter、Finset.sum 和有限索引的自然数值。上游用 witness_shape 把有三个非零项的和式化为显式求值。",
+      "hypotheses": "系数可取零。对角项、反序项和域上的仿射附加项均不进入和式。指数中的两个二进制幂来自不同位置。",
+      "nonvacuity": "反例在 (0,1)、(1,3)、(0,4) 置系数 1、θ+1、θ³，其余置零。n = 6 时三个对都合法，指数分别为 3、10、17。",
+      "quantifiers": "对固定的 K 和 n，全称量化任意系数函数 Fin n × Fin n → K。任意 x ∈ K 的求值都使用同一系数族。",
+      "scope_and_credit": "README 第 18 至 20 行的公式与完整和式句和 Target 第 5 至 8 行逐字命中。来源是论文第 16 页式 (6)，系数域在第 17 页续文中写明。论文另讨论带线性项和常数的形式。https://arxiv.org/pdf/2602.21632v1#page=16 https://arxiv.org/pdf/2602.21632v1#page=17 https://arxiv.org/pdf/2602.21632v1#page=18 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.lean#L204",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "四元域中 x³ 在所有非零输入上等于一，因此任意系数的严格和式都无法满足双射前提。论文的 x³+x⁵ 在零和一处都取零。",
+      "clause": "permutation",
+      "conclusion": "这对应定理 3.25 对式 (6) 的置换前提，也把问题限定到定理 3.8 启发的置换情形。",
+      "definitions": "Function.Bijective 是单射与满射的合取。有限集合上从 K 到 K 的自映射单射即满射，所以可以通过计数不同输出复核。",
+      "dependencies": "使用 Function.Bijective 及有限等势集合上的单射判据。反例的译码给出六位整数码和域元素的一一对应。",
+      "hypotheses": "双射限定严格和式 F 的求值。两个分支中 G_a 的双射性分别在移动和缩放后判断。",
+      "nonvacuity": "八元域的 x³ 满足置换前提。独立复算按幂基码 0 至 63 取遍反例域中的输入，F 得到恰好 64 个不同输出。",
+      "quantifiers": "对每组 K、n 和系数，在进入标量和析取之前要求一次 Function.Bijective evaluate。性质涉及 K 中全部输入和输出。",
+      "scope_and_credit": "README 第 16 行的置换短句与 Target 第 9 行逐字命中。论文第 18 页以式 (6) 的置换为前提，上游第 247 至 248 行提供见证。https://arxiv.org/pdf/2602.21632v1#page=18 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.lean#L247",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "c = 0 时每个移位是 F 与平移的复合。c = 1 时 G₀ 恒为零，非零移位退化为通常的差分。二者均被定理语境及冻结目标排除。",
+      "clause": "fixed-scalar",
+      "conclusion": "反驳全称命题只需一个合法标量搭配同一个严格置换和两个相反平移。",
+      "definitions": "两个连续蕴含在全称量词下合起来正是 c 属于 K 去掉零和一。c 是 K 中参与乘法的标量。",
+      "dependencies": "依赖域中零、一和乘法，以及 Lean 量词辖域和蕴含。",
+      "hypotheses": "同一 c 进入 F(x+a) − cF(x)。只允许在完整的全称命题中改选 c，见证混合结果需在同一 c 下比较。",
+      "nonvacuity": "反例选 θ。幂基编码给 θ、零和一分别赋码 2、0 和 1，故 θ 满足两条排除条件。",
+      "quantifiers": "∀ c : K 位于整个析取之外。对每个满足 c ≠ 0 且 c ≠ 1 的 c 分别断言析取。内层两个 ∀ a 都使用这个 c。",
+      "scope_and_credit": "README 第 20 行末句和 Target 第 10 行逐字命中。标量条件见论文定理 3.8、定理 3.25，固定反例的 θ 见上游第 239 至 246 行。https://arxiv.org/pdf/2602.21632v1#page=10 https://arxiv.org/pdf/2602.21632v1#page=18 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.lean#L239",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若代入 a = 0，G₀(x) = (1 − c)F(x)，乘以非零的 1 − c 保持双射。这个平移不参与任一分支。",
+      "clause": "shift-map",
+      "conclusion": "Lean 中两个分支分别断言及否定同一种移位映射的双射性。",
+      "definitions": "evaluate (x + a) 是平移后的 F 值，c * evaluate x 是未移位 F 值的标量倍，二者相减得到 G_a(x)。特征二使减法与加法相同。",
+      "dependencies": "使用域的加减乘，以及特征二中的 −y = y。上游 shift_sound 证明相同的编码解释。",
+      "hypotheses": "两处分支使用逐字符相同的匿名函数体，由 a ≠ 0 守卫。Function.Bijective 的定义域和值域都是 K。",
+      "nonvacuity": "对反例的幂基编码，输入码 x 和平移码 a 按位异或得到 x+a，再以模 T^6+T+1 的乘法计算标量倍。代码 2 对应 θ，故输出码是 F(x+a) 的码与 θF(x) 的码的异或。",
+      "quantifiers": "冻结 Target 的两个分支分别全称量化 a ∈ K，函数内部再绑定 x ∈ K，F 与 c 由外层绑定。",
+      "scope_and_credit": "README 第 5 行的定义短句与 Target 第 12 和 14 行中的函数体逐字命中。论文定理 3.8 使用加号，注 3.14 使用减号，上游第 170 至 172 行使用两者在特征二中相等。https://arxiv.org/pdf/2602.21632v1#page=10 https://arxiv.org/pdf/2602.21632v1#page=13 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.lean#L170",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "包含 a = 1，排除 a = 0。一旦找到一个非零失败移位，无需判断其余移位便可排除本分支。",
+      "clause": "all-bijective",
+      "conclusion": "只要一个非零 a 有两个不同输入映到同一输出，该分支便为假。反例取 a = 1，输入码 6 与 8 分别对应 θ²+θ 与 θ³，都映到码 52。",
+      "definitions": "∀ a, a ≠ 0 → Function.Bijective 表示所有非零移位的单射和满射。",
+      "dependencies": "使用有限域运算和 Function.Bijective.injective。上游 bad_shift_collision 以及 result 中的 bad 传回域上的非单射。",
+      "hypotheses": "这是析取的第一个分支，外层假定 F 本身为双射且 c ≠ 0、1。",
+      "nonvacuity": "域 K 上至少有非零的一。独立复算在移位码 1 的输入码 6 和 8 分别得到 F(x+a) 码 44 和 6，cF(x) 码 24 和 50，异或均为 52。",
+      "quantifiers": "固定允许的 K、n、F、c 后，对每个 a ∈ K，a ≠ 0 蕴含 G_a 双射。多项式与标量在两个分支中保持相同。",
+      "scope_and_credit": "README 第 7 行与 Target 第 11 至 12 行逐字命中。全双射分支来自论文定理 3.8 所述的二分性，反例碰撞来自 Trureturing。https://arxiv.org/pdf/2602.21632v1#page=10 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.lean#L186 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.lean#L255",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a = 0 的双射性与本分支相容，因为量词只在 a ≠ 0 时要求非双射。对同一个 c 只需一个非零双射移位即可驳倒本分支。",
+      "clause": "all-nonbijective",
+      "conclusion": "反例的 a = θ³+θ 对应非零码 10。该平移的 64 个输入给出 64 个不同输出，排除本分支。与 a = 1 的碰撞合用即可否定整条全称命题。",
+      "definitions": "∀ a, a ≠ 0 → ¬ Function.Bijective 等价于不存在非零 a 使 G_a 为双射。析取对一组固定参数只判断一次。",
+      "dependencies": "使用有限域上单射即双射及编码的满射性。上游 result 以同一个 K、n、系数族及 θ 实例化 claim 后消去两个分支。",
+      "hypotheses": "这是析取的第二个分支。由于 a = 1 合法，两分支互斥。定理 3.8 对非零平移给出的形式被完整保留。",
+      "nonvacuity": "独立复算对码 10 遍历所有 64 个输入，所得输出集合正好是码 0 至 63。",
+      "quantifiers": "固定允许的 K、n、F、c 后，对每个 a ∈ K，a ≠ 0 蕴含 G_a 非双射。否定作用于逐 a 的双射性质。多项式与标量在两个分支中保持相同。",
+      "scope_and_credit": "README 第 8 行与 Target 第 13 至 14 行逐字命中。全非双射分支对应论文定理 3.8 与注 3.16，Trureturing 的非零双射移位和析取消去见上游第 249 至 266 行。https://arxiv.org/pdf/2602.21632v1#page=10 https://arxiv.org/pdf/2602.21632v1#page=13 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.lean#L249",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9af096de0075d6c2a2571c60ce31e1fb822ea58bdb17a0eedff011985ee40787",
+  "repository": "lean4human/L4H-20261214-160225-BE12-StrictBinaryDembowskiOstromShiftDichotomy",
+  "reviewer_operation": "site-review-PlHidFWYQhmG4PNlv8BrI6jWe_0E7HNfZQX2_fDNmdQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-160225-BE12-StrictBinaryDembowskiOstromShiftDichotomy、冻结修订 1、提交 3a045520ff8887acd1982e1b56985db67034600d 和目标 SHA-256 84bf885a6f51b8f8ef3013d28fd46b4db3340a9ce914a43ffb2890626a3b86e4 由管理详情、审查信封及冻结文件交叉确认。README 第 1、5 至 8、12、16 至 20 行的题名、陈述、出处和假设逐字对应业务原稿与登记正文。双语文本、引用和 targetRegistration 与原稿一致，登记增加了顶层和双语 subjects 字段。冻结 Target、实施目录 Target、原请求及登记 JSON 解码后的 Lean 文本逐字节相同，含末尾换行。原 PDF 和文本、三件固定 Trureturing 快照与配套 Solution.lean 的摘要吻合，问题档案还核对了 Git blob 23c37b7824fa7aee97208c905afe82df01ef6d05。\n\n论文印刷页和 PDF 页编号在所引位置一致。第 13 页问题 3.15(2) 原文为 “Can this dichotomy be extended to other classes of functions that share structural properties with monomials, such as Dembowski–Ostrom polynomials or other homogeneous-like structures?”。第 10 页定理 3.8 量化单项式置换及固定的 c，利用齐次缩放使任意两个非零平移的双射性等价。第 16 页式 (6) 给出严格递增的指数对，第 17 页续文确定系数域。第 18 页定理 3.25 明取式 (6) 的置换多项式及 c ≠ 0、1，给出完美 c 非线性的判据。这里 G₀ = (1 − c)F 自动双射，故在该语境中第一分支等价于完美 c 非线性。判据本身不推出非完美时每个非零平移都失败。题名和冻结假设清楚指定严格二元置换这一分支。https://arxiv.org/pdf/2602.21632v1#page=10 https://arxiv.org/pdf/2602.21632v1#page=13 https://arxiv.org/pdf/2602.21632v1#page=16 https://arxiv.org/pdf/2602.21632v1#page=17 https://arxiv.org/pdf/2602.21632v1#page=18\n\n论文第 11 页、13 页的三十二元域例子 x³+x⁵ 有混合平移，但在 0 和 1 同值，未满足本分支的置换前提。作者页署名 Ranit Dutta、Pantelimon Stănică 和 Bimal Mandal，与 README、登记 authors 及 open-as-of 的 proposers 相符。open-as-of 标明问题出现于 2026 年 2 月 25 日的第一版，定理 3.8、式 (6) 与定理 3.25 的三个引文分别提供二分性、严格定义及置换语境。prior-solution 对应 Trureturing 固定提交 82465efc5ad5655e96e2ee1ba7371820d712fcba 的 result，归功于明确的六十四元域反例及形式化。https://arxiv.org/pdf/2602.21632v1#page=1 https://arxiv.org/pdf/2602.21632v1#page=11 https://arxiv.org/pdf/2602.21632v1#page=13 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.lean#L239\n\n固定 Lean 中 doEval 的过滤、指数和求值与冻结 Target 的局部 evaluate 相同。Solution.lean 将 result 直接用于 ¬ wishpool_target_prop。独立复算以六位数的位系数表示幂基，模 T^6+T+1 做二元多项式除法，遍历 64 个输入确认 F 和 G_{θ³+θ} 均双射，并确认 G₁ 的输入码 6、8 输出同为 52。Blueprint 第 27 行记载已机器核验且标为 std3，问题档案第 75 至 78 行仍称草稿并注明核验待定。此件可独立确认反例算术和提交文本的声明对应。上游机器核验属于 Blueprint 的记载，所给材料缺独立回执。本审查的批准针对来源、归功及冻结命题对应。https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/Problems/dutta-stanica-mandal-2026-do-shift-dichotomy.md#L74 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/Blueprint/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.md#L23 https://github.com/the-omega-institute/trureturing/blob/82465efc5ad5655e96e2ee1ba7371820d712fcba/D5/S3/Arith/FiniteFields/DuttaStanicaMandalDOShiftRefutation.lean#L239\n\n格式对照指定 Ateş evidence 和已接受的 Dramburg 注 4.6.2 审查存档 source-reviews-submitted-2141/dramburg-remark-4-6-2。该请求的 response.json 为 HTTP 200，after.json 回读为 submitted，disclosure.json 显示 accepted。将其 request.json 去掉 agentDisclosure，按键排序并采用紧凑 UTF-8 JSON 计算 SHA-256，得到 0169cfffeb8b87930f65e65d471603b588b864a6f7bbaa3f9e7e4ce6b80ff16e，与披露回执一致。证据沿用实际接受的 proposal 和 audit 字段，包括双语纯文本 reading、逐字 clauses、supported、matches 及独立的 agentDisclosure。审核正文同时按固定 ProblemReviewInput schema 核对。",
+  "source_digest": "b596c50e0e47580f38c3737debcab52fbbe6532ab947e059eee2c99704972482",
+  "target_id": "proposition"
+}
