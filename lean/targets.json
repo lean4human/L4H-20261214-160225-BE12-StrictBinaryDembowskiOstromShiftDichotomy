@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-160225-BE12-StrictBinaryDembowskiOstromShiftDichotomy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "84bf885a6f51b8f8ef3013d28fd46b4db3340a9ce914a43ffb2890626a3b86e4",
+      "source": {
+        "revision": "3a045520ff8887acd1982e1b56985db67034600d",
+        "path": "README.md",
+        "sha256": "b596c50e0e47580f38c3737debcab52fbbe6532ab947e059eee2c99704972482",
+        "authors": [
+          "Ranit Dutta",
+          "Pantelimon Stănică",
+          "Bimal Mandal"
+        ],
+        "locator": "Problem Three dot Fifteen, part two, printed page thirteen, together with Equation Six on printed page sixteen.",
+        "prior_credit": "Dutta, Stănică and Mandal posed the extension and established the monomial case. Trureturing supplies the counterexample for strict binary Dembowski–Ostrom permutations."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each field, permutation and fixed scalar satisfying the assumptions, put $G_a(x)=F(x+a)-cF(x)$. Must one of the following hold?\n\n- $G_a$ is a bijection of $K$ for every $a\\in K\\setminus\\{0\\}$.\n- $G_a$ fails to be a bijection of $K$ for every $a\\in K\\setminus\\{0\\}$.",
+          "title": "Does the shift dichotomy extend to strict binary Dembowski–Ostrom permutations?",
+          "value": "Determines whether the shift behavior established for monomial permutations persists for the strict binary Dembowski–Ostrom family."
+        },
+        "zh": {
+          "statement": "对每一组满足假设的有限域、置换和固定标量，记 $G_a(x)=F(x+a)-cF(x)$。下列两种情形是否必有一种成立？\n\n- 对每个 $a\\in K\\setminus\\{0\\}$，$G_a$ 都是 $K$ 上的双射。\n- 对每个 $a\\in K\\setminus\\{0\\}$，$G_a$ 都不是 $K$ 上的双射。",
+          "title": "平移二分性是否适用于严格二元 Dembowski–Ostrom 置换？",
+          "value": "判定单项式置换的平移二分性是否延续到严格二元 Dembowski–Ostrom 置换族。"
+        }
+      }
+    }
+  }
 }
